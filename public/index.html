@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple full-stack task manager." />
+  <title>TaskFlow | Task Manager</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✓</span> TaskFlow</a>
+      <p class="side-label">WORKSPACE</p>
+      <div class="side-link active"><span>▦</span> All tasks</div>
+      <div class="side-note">Organize your day, one task at a time.</div>
+      <div class="sidebar-bottom">
+        <div class="avatar">JB</div>
+        <div><strong>My Workspace</strong><small>Personal task board</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">WORKSPACE / TASKS</p><h1>My tasks</h1></div>
+        <button class="primary-btn" id="addTaskBtn">＋ Add task</button>
+      </header>
+
+      <section class="stats-grid" aria-label="Task summary">
+        <article class="stat-card"><span class="stat-icon purple">▦</span><div><p>Total tasks</p><strong id="totalCount">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon orange">◷</span><div><p>Pending</p><strong id="pendingCount">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon blue">↻</span><div><p>In progress</p><strong id="progressCount">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><div><p>Completed</p><strong id="completedCount">0</strong></div></article>
+      </section>
+
+      <section class="tasks-panel">
+        <div class="panel-heading">
+          <div><h2>Task list</h2><p>Manage and track your daily work.</p></div>
+          <span class="task-total" id="visibleCount">0 tasks</span>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search by task title..." /></label>
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Completed</option>
+          </select>
+          <select id="priorityFilter" aria-label="Filter by priority">
+            <option value="">All priorities</option><option>Low</option><option>Medium</option><option>High</option>
+          </select>
+          <select id="sortFilter" aria-label="Sort tasks">
+            <option value="newest">Newest first</option><option value="dueDate">Due date</option><option value="title">Title A–Z</option>
+          </select>
+        </div>
+
+        <div id="message" class="message hidden" role="status"></div>
+        <div id="loading" class="loading hidden">Loading tasks...</div>
+        <div id="taskList" class="task-list"></div>
+        <div id="emptyState" class="empty-state hidden"><div class="empty-icon">▤</div><h3>No tasks found</h3><p>Try changing your filters or create a new task.</p><button class="text-btn" id="emptyAddBtn">＋ Create your first task</button></div>
+      </section>
+      <footer>TaskFlow · Full-Stack Developer Technical Assignment</footer>
+    </main>
+  </div>
+
+  <dialog id="taskDialog" class="task-dialog">
+    <form id="taskForm">
+      <div class="dialog-heading"><div><p class="eyebrow">TASK DETAILS</p><h2 id="dialogTitle">Create a task</h2></div><button type="button" class="close-btn" id="closeDialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="taskId" />
+      <label class="field">Task title <span>*</span><input id="title" maxlength="100" required placeholder="e.g. Prepare project report" /></label>
+      <label class="field">Description<textarea id="description" rows="3" maxlength="500" placeholder="Add a few details about this task..."></textarea><small>Maximum 500 characters.</small></label>
+      <div class="form-row">
+        <label class="field">Status<select id="status"><option>Pending</option><option>In Progress</option><option>Completed</option></select></label>
+        <label class="field">Priority<select id="priority"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+      </div>
+      <label class="field">Due date<input id="dueDate" type="date" /></label>
+      <p id="formError" class="form-error hidden"></p>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelDialog">Cancel</button><button type="submit" class="primary-btn" id="saveTaskBtn">Save task</button></div>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
